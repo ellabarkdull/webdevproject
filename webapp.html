@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood to Song</title>
+    <style>
+        body {
+            background-color: #fff0f6;
+            color: #333333;
+            font-family: Verdana, Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+        h1 {
+            color: #3b0d2c;
+            font-family: Georgia, serif;
+        }
+        button {
+            background-color: #8a1c5a;
+            color: white;
+            font-size: 18px;
+            padding: 12px;
+            margin: 6px;
+            border: 0px;
+        }
+        button:hover {
+            background-color: #3b0d2c;
+        }
+        .result {
+            background-color: white;
+            border: 2px solid #8a1c5a;
+            width: 70%;
+            margin-left: 13%;
+            margin-top: 30px;
+            padding: 2%;
+        }
+        a {
+            color: #8a1c5a;
+        }
+    </style>
+</head>
+<body>
+    <h1>What's Your Mood?</h1>
+    <p>Pick a mood and get a pop song to match.</p>
+
+    <button onclick="pickSong('happy')">Happy</button>
+    <button onclick="pickSong('sad')">Sad</button>
+    <button onclick="pickSong('energized')">Energized</button>
+    <button onclick="pickSong('inlove')">In Love</button>
+    <button onclick="pickSong('chill')">Chill</button>
+
+    <div class="result">
+        <h2 id="song">Your song will show up here</h2>
+        <p id="reason"></p>
+        <p id="listen"></p>
+    </div>
+
+    <p>Songs picked so far: <span id="count">0</span></p>
+    <p><a href="scratch.html">Back to my music page</a></p>
+
+    <script>
+        // Song Recommendations: each song has a name, an artist, and a reason
+       var songs = {
+            happy: [
+                ["Levitating", "Dua Lipa", "It is impossible to sit still."],
+                ["Shake It Off", "Taylor Swift", "For when nothing can get you down."],
+                ["Good as Hell", "Lizzo", "An instant confidence boost."],
+                ["Espresso", "Sabrina Carpenter", "Light, fun, and stuck in your head."],
+                ["Uptown Funk", "Mark Ronson and Bruno Mars", "Everyone ends up dancing."]
+            ],
+            sad: [
+                ["Someone Like You", "Adele", "Sometimes you just need a good cry."],
+                ["drivers license", "Olivia Rodrigo", "Best played on a long drive."],
+                ["when the party's over", "Billie Eilish", "Quiet and heartbreaking."],
+                ["All Too Well", "Taylor Swift", "For remembering every little detail."],
+                ["Before You Go", "Lewis Capaldi", "A big, emotional ballad."]
+            ],
+            energized: [
+                ["Blinding Lights", "The Weeknd", "The beat does all the work."],
+                ["Firework", "Katy Perry", "Made for a big chorus."],
+                ["Don't Start Now", "Dua Lipa", "Perfect for a workout."],
+                ["Bad Romance", "Lady Gaga", "Dramatic in the best way."],
+                ["Dynamite", "BTS", "Bright and full of energy."]
+            ],
+            inlove: [
+                ["Lover", "Taylor Swift", "A slow dance in the kitchen."],
+                ["Perfect", "Ed Sheeran", "A classic love song."],
+                ["Adore You", "Harry Styles", "Sweet and a little dreamy."],
+                ["Just the Way You Are", "Bruno Mars", "One long compliment."],
+                ["golden hour", "JVKE", "Sounds like a sunset."]
+            ],
+            chill: [
+                ["Sunflower", "Post Malone and Swae Lee", "Easy and laid back."],
+                ["ocean eyes", "Billie Eilish", "Soft and dreamy."],
+                ["Put Your Records On", "Corinne Bailey Rae", "Windows down, no plans."],
+                ["Banana Pancakes", "Jack Johnson", "For a slow, rainy morning."],
+                ["Snooze", "SZA", "Smooth from start to finish."]
+            ]
+        };
+
+        // Each mood changes the background color
+        var colors = {
+            happy: "#fff3bf",
+            sad: "#d0e1f9",
+            energized: "#ffd8c2",
+            inlove: "#ffd6e7",
+            chill: "#d3f2e3"
+        };
+
+        var lastSong = "";
+        var count = 0;
+
+        function pickSong(mood) {
+            var list = songs[mood];
+            var pick = list[Math.floor(Math.random() * list.length)];
+
+            // Pick again if it is the same song as last time
+            while (pick[0] == lastSong && list.length > 1) {
+                pick = list[Math.floor(Math.random() * list.length)];
+            }
+            lastSong = pick[0];
+            count = count + 1;
+
+            // Build a YouTube search link for the song
+            var link = "https://www.youtube.com/results?search_query=" + encodeURIComponent(pick[0] + " " + pick[1]);
+
+            // Show the song on the page
+            document.getElementById("song").innerHTML = pick[0] + " by " + pick[1];
+            document.getElementById("reason").innerHTML = pick[2];
+            document.getElementById("listen").innerHTML = '<a href="' + link + '">Listen on YouTube</a>';
+            document.getElementById("count").innerHTML = count;
+            document.body.style.backgroundColor = colors[mood];
+        }
+    </script>
+</body>
+</html>

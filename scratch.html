@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pop Music Page</title>
+    <link rel="stylesheet" href="css/music.css">
+</head>
+<body>
+    <!-- Navigation: stays at the top when you scroll -->
+    <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="#playlist">History</a>
+        <a href="#video">Video</a>
+        <a href="#graph">Graph</a>
+        <a href="webapp.html">Web App</a>
+    </div>
+
+    <!-- Title banner -->
+    <div class="banner" id="top">
+        <h1>All About Pop Music</h1>
+        <p>The songs we all know by heart</p>
+    </div>
+
+    <!-- About -->
+    <div class="box">
+        <h2>Why I Love Pop</h2>
+        <p>Pop music is made to be shared. A great pop song has a <span class="highlight">catchy hook</span>, a chorus you can sing after one listen, and a feeling almost anyone can relate to.</p>
+        <img src="images/music.png" alt="Music photo" width="50%">
+    </div>
+
+    <!-- Nested list: bullets inside numbers -->
+    <div class="box" id="playlist">
+        <h2>Five Moments That Changed Pop</h2>
+        <ol>
+            <li><strong>1964: The British Invasion</strong>
+                <ul>
+                    <li>The Beatles played <em>The Ed Sullivan Show</em> and took over American radio.</li>
+                    <li>Listen to: "I Want to Hold Your Hand"</li>
+                </ul>
+            </li>
+            <li><strong>1981: MTV goes on the air</strong>
+                <ul>
+                    <li>How an artist looked started to matter as much as how they sounded.</li>
+                    <li>Listen to: "Billie Jean" by Michael Jackson</li>
+                </ul>
+            </li>
+            <li><strong>1998: Max Martin's teen pop takes off</strong>
+                <ul>
+                    <li>The Swedish songwriter wrote Britney Spears's first hit, and he has been behind major pop songs ever since.</li>
+                    <li>Listen to: "...Baby One More Time"</li>
+                </ul>
+            </li>
+            <li><strong>2012: "Gangnam Style" hits a billion views</strong>
+                <ul>
+                    <li>It was the first YouTube video to get there, and it showed that a global hit didn't have to be in English.</li>
+                    <li>Listen to: "Gangnam Style" by PSY</li>
+                </ul>
+            </li>
+            <li><strong>2022: An old song comes back</strong>
+                <ul>
+                    <li>A 1985 Kate Bush song became a huge hit again after it was used in <em>Stranger Things</em>.</li>
+                    <li>Listen to: "Running Up That Hill"</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <!-- YouTube video -->
+    <div class="box" id="video">
+        <h2>Press Play</h2>
+        <p>A mix of 2025 pop hits from Revive Music, to listen to while you look around.</p>
+        <iframe src="https://www.youtube.com/embed/E0Y8OEo_zOc" title="2025 pop hits mix" width="100%" height="450"></iframe>
+    </div>
+
+    <!-- Tableau graph -->
+    <div class="box" id="graph">
+        <h2>Songs With Over a Billion Streams</h2>
+        <p>Click the buttons and artists to explore. Graph by Dmitry Shirikov on Tableau Public, with data from November 2024.</p>
+        <iframe src="https://public.tableau.com/views/SpotifyBillionsClub_17340200627600/Dash?:showVizHome=no&amp;:embed=true" title="Spotify Billions Club graph" width="100%" height="950" style="zoom: 65%"></iframe>
+    </div>
+
+    <!-- Web app link -->
+    <div class="box">
+        <h2>Need a Song Right Now?</h2>
+        <p><a href="webapp.html">Tell my app your mood and get a song</a></p>
+        <p><a href="#top">Back to top</a></p>
+    </div>
+</body>
+</html>

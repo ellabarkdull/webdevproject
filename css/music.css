@@ -1,0 +1,82 @@
+/* Whole page */
+body {
+    background-color: #fff0f6;
+    color: #333333;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 16px;
+    margin: 0px;
+}
+
+/* Headings */
+h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    margin: 0px;
+}
+h2 {
+    color: #8a1c5a;
+    font-family: Georgia, serif;
+}
+
+/* Links */
+a {
+    color: #8a1c5a;
+    font-weight: bold;
+}
+a:hover {
+    color: #333333;
+    text-decoration: none;
+}
+
+/* Navigation bar that stays in place */
+.nav {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    background-color: #3b0d2c;
+    text-align: center;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    z-index: 10;
+}
+.nav a {
+    color: white;
+    margin: 12px;
+    text-decoration: none;
+}
+.nav a:hover {
+    text-decoration: underline;
+}
+
+/* Title banner */
+.banner {
+    background-color: #8a1c5a;
+    color: white;
+    text-align: center;
+    padding-top: 110px;
+    padding-bottom: 50px;
+}
+
+/* White content boxes */
+.box {
+    position: relative;
+    width: 76%;
+    margin-left: 10%;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    padding: 2%;
+    background-color: white;
+    border: 2px solid #e8a5c8;
+}
+
+/* Space so the fixed bar does not cover headings */
+#playlist, #video, #graph {
+    padding-top: 60px;
+}
+
+/* Highlighted words */
+.highlight {
+    background-color: #ffe08a;
+    font-weight: bold;
+}
